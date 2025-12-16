@@ -8,12 +8,13 @@ namespace U2_W3_D1_Epicode_API.Models.Entity
         [Required]
         public Guid Id {  get; set; }
 
-        [Required]
-        public string Name { get; set; }
-
-        [Required]  
-        public string Surname { get; set; }
+        
 
         public string Email { get; set; }   
+
+        public Guid StudentId { get; set; }
+        public StudentProfile StudentProfile { get; set; }
+
+
     }
 }

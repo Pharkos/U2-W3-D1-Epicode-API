@@ -22,16 +22,19 @@ namespace U2_W3_D1_Epicode_API.Controllers
         public async Task<IActionResult> Gets(
             )
         {
-            try {
+            try
+            {
 
                 return Ok(await this._studentService.GetsAsNotTracking());
-            
-            } catch(Exception ex) {
-            
+
+            }
+            catch (Exception ex)
+            {
+
                 // ToDo 
 
-                return StatusCode(StatusCodes.Status500InternalServerError);    
-               
+                return StatusCode(StatusCodes.Status500InternalServerError);
+
 
             }
 
@@ -40,7 +43,7 @@ namespace U2_W3_D1_Epicode_API.Controllers
         }
         [HttpPost]
         public async Task<IActionResult> Create(Student student
-            
+
             )
         {
 
@@ -51,13 +54,80 @@ namespace U2_W3_D1_Epicode_API.Controllers
                 return Ok();
 
             }
-            catch (Exception ex) {
+            catch (Exception ex)
+            {
 
                 return StatusCode(StatusCodes.Status500InternalServerError);
-            
+
             }
 
 
 
+        }
+
+        [HttpDelete("{Idd : Guid}")]
+
+        public async Task<IActionResult> Delete(Guid id)
+        {
+
+            try {
+                if (Guid.Empty == id)
+                {
+                    return BadRequest();
+                }
+
+                bool result = await this._studentService.Delete(id);
+                return result ? Ok() : BadRequest();
+
+            }
+            catch (Exception ex) {
+
+                return StatusCode(StatusCodes.Status500InternalServerError);
+            }
+
+
+        }
+
+
+        [HttpPut] 
+        public async Task<IActionResult> Update(Student student)
+        
+        
+        
+        {
+            try
+            {
+                if (student is not null && student.Id != Guid.Empty)
+                {
+
+                    Student FromDB = await this._studentService.GetByID(student.Id);
+
+                    if (FromDB != null)
+                    {
+                        FromDB.Email = student.Email;
+
+                        await this._studentService.Save();
+
+                        return Ok();
+                    }
+                }
+                return BadRequest();
+            }
+
+
+            catch
+
+
+            { return StatusCode(StatusCodes.Status500InternalServerError); }
+
+
+
+        }
+    } 
+
+         
+
+        
+
+
     }
-}
